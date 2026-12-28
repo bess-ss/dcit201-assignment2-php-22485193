@@ -30,3 +30,27 @@ Caught: Cannot modify readonly property StudentRecord::$studentId
 private controls who can access a property: only code inside the class can. readonly controls changes: the property can be set once and never changed again.
 
 $studentId is public and readonly because other code may read it, but it must never change. $scores is private because it must only be changed through addScore(), which checks the rules.
+
+##Question 2: Inheritance
+Output:
+```
+Jasmine Rice 5kg (FD-001) - GHS 120.00 | Expires: 2027-06-30
+Fresh Milk 1L (FD-002) - GHS 25.00 | Expires: 2026-12-01
+Electric Kettle (EL-001) - GHS 180.00 | Warranty: 12 months
+Galaxy S26 Ultra (PH-001) - GHS 1,800.00 | Warranty: 24 months | Storage: 128GB
+FD-001 expired: No
+FD-002 expired: Yes
+After 10% discount: Galaxy S26 Ultra (PH-001) - GHS 1,620.00 | Warranty: 24 months | Storage: 128GB
+New price: 1620
+SmartPhone is a Product: Yes
+Parent of SmartPhone: ElectronicItem
+Parent of ElectronicItem: Product
+```
+SmartPhone can use $this->name because it is protected so child classes can access it. It cannot use $this->sku because sku is private, so only code inside Product can access it. It can still read it through getSku().
+
+Error when FoodItem overrides getSku():
+
+```
+Fatal error: Cannot override final method Product::getSku()
+```
+This happens because getSku() is declared final in Product, so child classes are not allowed to override it.
