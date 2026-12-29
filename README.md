@@ -54,3 +54,18 @@ Error when FoodItem overrides getSku():
 Fatal error: Cannot override final method Product::getSku()
 ```
 This happens because getSku() is declared final in Product, so child classes are not allowed to override it.
+
+##Question 3: Polymorphism
+Output:
+```
+Amount: GHS 200.00 | Method: MTN Mobile Money | Fee: GHS 2.00 | Total: GHS 202.00
+Amount: GHS 200.00 | Method: Card ending 7234 | Fee: GHS 5.00 | Total: GHS 205.00
+Amount: GHS 200.00 | Method: Cash | Fee: GHS 0.00 | Total: GHS 200.00
+Amount: GHS 200.00 | Method: Bank Transfer (GCB Bank) | Fee: GHS 3.50 | Total: GHS 203.50
+Total fees: GHS 10.50
+Caught: Phone number must be 10 digits starting with 0
+```
+checkout() accepts any PaymentMethod and only calls getName() and getFee(). Each class has its own version of those methods, so PHP runs the version that belongs to the object passed in.
+
+To add a gift voucher, I would create a new GiftVoucher class that implements PaymentMethod, with getName() and getFee(), and require its file and create one in index.php. I would not need to change checkout(), the interface or the other payment classes.
+
