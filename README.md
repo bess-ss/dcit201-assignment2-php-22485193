@@ -69,3 +69,34 @@ checkout() accepts any PaymentMethod and only calls getName() and getFee(). Each
 
 To add a gift voucher, I would create a new GiftVoucher class that implements PaymentMethod, with getName() and getFee(), and require its file and create one in index.php. I would not need to change checkout(), the interface or the other payment classes.
 
+##Question 4: Abstraction
+Output:
+```
+ID,Name,Score
+22575937,Temperence Brennan,85
+22496193,Seeley Booth,72
+22562288,Daniel Hodgins,64
+3 records. Generated on2026-12-29
+
+Saved to output/lab-scores.csv
+
+# Lab Scores
+
+| ID | Name | Score |
+| --- | --- | --- |
+| 22575937 | Temperence Brennan | 85 |
+| 22496193 | Seeley Booth | 72 |
+| 22562288 | Daniel Hodgins | 64 |
+
+3 records. Generated on2026-12-29
+
+Saved to output/lab-scores.md
+
+Caught: Cannot instantiate abstract class ReportExporter
+```
+export() is final because the steps (header, rows, footer) must be the same for every exporter. formatHeader() and formatRow() are abstract because each exporter formats them differently, so each child class must write its own.
+
+The interface Exportable says what an exporter can do. The abstract class ReportExporter holds the shared steps and data, and cannot be created directly. The trait Timestampable is a reusable method that can be added to any class.
+
+## AI Use
+i used AI to check for and correct bugs in the code and to generate the commit messages.
